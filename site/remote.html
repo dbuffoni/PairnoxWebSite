@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote files: SFTP, SMB, WebDAV and S3 in Pairnox</title>
+<meta name="description" content="Work on servers like on local folders: SFTP, SMB, WebDAV, S3 and archives, a small agent for fast remote work, and resumable transfers.">
+<meta name="theme-color" content="#1E88E5">
+<meta property="og:title" content="Remote files: SFTP, SMB, WebDAV and S3 in Pairnox">
+<meta property="og:description" content="Work on servers like on local folders: SFTP, SMB, WebDAV, S3 and archives, a small agent for fast remote work, and resumable transfers.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/pairnox-logo-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Pairnox home"><img src="assets/pairnox-logo-icon.svg" width="34" height="34" alt=""><span>Pair<b>nox</b></span></a>
+<nav aria-label="Main">
+<a href="features.html">Features</a>
+<a href="index.html#screenshots">Screenshots</a>
+<a href="index.html#download">Download</a>
+<a href="index.html#docs">Docs</a>
+</nav>
+<div class="tools"><a class="gh" href="https://github.com/dbuffoni/Pairnox">GitHub</a><button id="theme" type="button" hidden aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div>
+</header>
+
+<main id="main">
+<div class="hero page">
+<div class="wrap hero-text">
+<p class="eyebrow">Anywhere</p>
+<h1>Servers are just <span>another folder</span></h1>
+<p class="lead">Open an SFTP server, a share, a bucket or an archive in a panel and use the same commands as on your disk.</p>
+</div>
+</div>
+<section class="article"><div class="wrap narrow">
+<div class="shots"><figure><a href="#img-connection-sftp"><img src="assets/img/connection-sftp.png" width="1280" height="800" loading="lazy" alt="The connection form in Pairnox with an SFTP address, user and login options."></a><figcaption>One form for a connection: address, user, login.</figcaption></figure><figure><a href="#img-copy-light"><img src="assets/img/copy-light.png" width="1280" height="800" loading="lazy" alt="The copy dialog with a destination and the options for when a file exists."></a><figcaption>Copying goes through the queue, with verification.</figcaption></figure></div>
+<h2>The same commands everywhere</h2>
+<ul class="points"><li><b>SFTP</b> through your system's OpenSSH client, so your keys, agent and config work.</li><li><b>SMB</b> shares, <b>WebDAV</b> servers and <b>S3</b> buckets (credentials from <code>~/.aws</code> and the system keyring).</li><li><b>Archives</b> (ZIP, 7-Zip, tar, RAR) open like folders, also inside other archives, and you can pack and unpack.</li><li>Saved logins go to the system keyring, never to a plain file.</li></ul>
+<h2>A small agent for Linux servers</h2>
+<p>Copy the static <code>pnxr-agent</code> (x86_64 and aarch64) to a server and Pairnox lists, searches and hashes there instead of pulling every name over the network. Over SSH, or with <code>pnxr serve</code> over mutual TLS with signed one-time tokens. It also copies from server to server without passing the data through your computer.</p>
+<h2>Transfers you can trust</h2>
+<p>Copies run in a background queue with verification (size or hash), bandwidth limits, retries after network errors, resume after a crash and a number of files at once that adapts to the connection. The jobs window shows every job and lets you pause or cancel it.</p>
+<h2>Read more</h2>
+<ul class="links"><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#remote-locations">Remote locations in the manual</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#servers-the-agent-and-pnxr-serve">The agent and pnxr serve</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#the-transfer-queue">The transfer queue</a></li></ul>
+<h3 class="kind">More features</h3>
+<ul class="links"><li><a href="features.html">All features</a></li><li><a href="plugins.html">Plugins and scripts</a></li><li><a href="viewer.html">Viewer</a></li><li><a href="rename-and-search.html">Rename and search</a></li></ul>
+<p><a class="btn primary" href="index.html#download">Download Pairnox</a></p>
+</div></section>
+</main>
+<footer>
+<div class="wrap">
+<p>Pairnox <span id="ver"></span> · MIT licence · <a href="https://github.com/dbuffoni/Pairnox">GitHub</a> · <a href="https://github.com/dbuffoni/PairnoxWebSite">Source of this site</a></p>
+</div>
+</footer>
+<div class="lightbox" id="img-connection-sftp"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/connection-sftp.png" alt="The connection form in Pairnox with an SFTP address, user and login options."></div>
+<div class="lightbox" id="img-copy-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/copy-light.png" alt="The copy dialog with a destination and the options for when a file exists."></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>

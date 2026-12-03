@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rename and search: previews, saved searches and an AI that fills the form</title>
+<meta name="description" content="Multi-rename with a live preview of every new name, one search form with saved searches and a basket, and Claude filling either on request.">
+<meta name="theme-color" content="#1E88E5">
+<meta property="og:title" content="Rename and search: previews, saved searches and an AI that fills the form">
+<meta property="og:description" content="Multi-rename with a live preview of every new name, one search form with saved searches and a basket, and Claude filling either on request.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/pairnox-logo-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Pairnox home"><img src="assets/pairnox-logo-icon.svg" width="34" height="34" alt=""><span>Pair<b>nox</b></span></a>
+<nav aria-label="Main">
+<a href="features.html">Features</a>
+<a href="index.html#screenshots">Screenshots</a>
+<a href="index.html#download">Download</a>
+<a href="index.html#docs">Docs</a>
+</nav>
+<div class="tools"><a class="gh" href="https://github.com/dbuffoni/Pairnox">GitHub</a><button id="theme" type="button" hidden aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div>
+</header>
+
+<main id="main">
+<div class="hero page">
+<div class="wrap hero-text">
+<p class="eyebrow">Do it in bulk</p>
+<h1>Rename and find with <span>a preview</span></h1>
+<p class="lead">Nothing happens before you have seen it: every new name is previewed, and search results go to a basket you can open like a folder.</p>
+</div>
+</div>
+<section class="article"><div class="wrap narrow">
+<div class="one"><figure><a href="#img-multi-rename-light"><img src="assets/img/multi-rename-light.png" width="1280" height="800" loading="lazy" alt="The multi-rename form with a template and a list of old and new names."></a><figcaption>Multi-rename: one template, every new name previewed, conflicts refused.</figcaption></figure></div>
+<h2>Multi-rename</h2>
+<p>One readable template, a live preview of each new name, and a refusal when two files would end up with the same name. Templates can be saved. Prefer your editor? Rename in it and Pairnox applies the result.</p>
+<div class="one"><figure><a href="#img-search-light"><img src="assets/img/search-light.png" width="1280" height="800" loading="lazy" alt="The search form with a mask, a text and boxes for regex, subfolders, case and archives."></a><figcaption>One form for search: a mask, a text and a few boxes.</figcaption></figure></div>
+<h2>Search</h2>
+<p>Name, content, size and age in one form, on local folders, servers and inside archives. Saved searches come back with one key, and the results can be put in a <b>basket</b> that opens like a folder, to copy, pack or send them elsewhere.</p>
+<h2>Let Claude fill the form</h2>
+<p>In the search, multi-rename and select forms, <b>Ctrl+A</b> asks the AI to fill them in. Describe what you want ("photos from last summer, larger than 2 MB"); Claude fills the fields, you read them, change them if needed and confirm. It uses your own Anthropic API key (or another provider you set), and nothing runs until you press Enter.</p>
+<div class="shots"><figure><a href="#img-search-ai-light"><img src="assets/img/search-ai-light.png" width="1280" height="800" loading="lazy" alt="The AI helper dialog with a request typed in."></a><figcaption>Describe what you want.</figcaption></figure><figure><a href="#img-search-ai-filled-light"><img src="assets/img/search-ai-filled-light.png" width="1280" height="800" loading="lazy" alt="The search form filled in by the AI."></a><figcaption>The form is filled; you check and run it.</figcaption></figure></div>
+<h2>Compare and synchronise</h2>
+<p>Compare two folders by name, size and date, or two files by content; find duplicate files; synchronise two folders with a plan you confirm first.</p>
+<h2>Read more</h2>
+<ul class="links"><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#renaming-many-files">Renaming many files</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#searching-and-comparing">Searching and comparing</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#synchronizing-folders">Synchronizing folders</a></li></ul>
+<h3 class="kind">More features</h3>
+<ul class="links"><li><a href="features.html">All features</a></li><li><a href="plugins.html">Plugins and scripts</a></li><li><a href="remote.html">Remote files</a></li><li><a href="viewer.html">Viewer</a></li></ul>
+<p><a class="btn primary" href="index.html#download">Download Pairnox</a></p>
+</div></section>
+</main>
+<footer>
+<div class="wrap">
+<p>Pairnox <span id="ver"></span> · MIT licence · <a href="https://github.com/dbuffoni/Pairnox">GitHub</a> · <a href="https://github.com/dbuffoni/PairnoxWebSite">Source of this site</a></p>
+</div>
+</footer>
+<div class="lightbox" id="img-multi-rename-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/multi-rename-light.png" alt="The multi-rename form with a template and a list of old and new names."></div>
+<div class="lightbox" id="img-search-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/search-light.png" alt="The search form with a mask, a text and boxes for regex, subfolders, case and archives."></div>
+<div class="lightbox" id="img-search-ai-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/search-ai-light.png" alt="The AI helper dialog with a request typed in."></div>
+<div class="lightbox" id="img-search-ai-filled-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/search-ai-filled-light.png" alt="The search form filled in by the AI."></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>

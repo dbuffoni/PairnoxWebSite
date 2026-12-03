@@ -78,7 +78,7 @@
       if (!assets.length) {
         var box = document.getElementById('dl-all');
         box.textContent = '';
-        var note = el('p', {}, 'This release has no downloadable files attached yet. Windows and macOS builds are planned; meanwhile you can build from source (see the install notes) or open ');
+        var note = el('p', {}, 'This release has no downloadable files attached yet. Build from source meanwhile (see the install notes) or open ');
         note.appendChild(el('a', { href: LATEST }, 'the release page'));
         note.appendChild(document.createTextNode('.'));
         box.appendChild(note);

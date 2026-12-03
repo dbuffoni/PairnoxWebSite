@@ -109,3 +109,19 @@ nav{display:flex;gap:4px 22px;justify-content:center}
 #theme{display:inline-flex;align-items:center;justify-content:center}
 #theme[hidden]{display:none}
 @media (max-width:640px){nav{gap:2px 14px;justify-content:flex-start;font-size:.95rem}}
+
+/* Feature pages */
+.card.link{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card.link:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card.link h3{color:var(--link)}
+nav a[aria-current="page"]{color:var(--link);font-weight:600}
+.hero.page{padding:56px 0 40px}
+.wrap.narrow{max-width:860px}
+.article h2{margin:40px 0 8px;font-size:1.5rem}
+.article h2:first-child{margin-top:0}
+.article p,.article li{max-width:70ch}
+.article .one{margin:24px 0}
+.article .shots{margin:24px 0}
+ul.points{padding-left:20px}
+ul.points li{margin:6px 0}
+.article ul.links{columns:1}
