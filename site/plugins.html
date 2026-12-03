@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugins and scripts: extend Pairnox in Rhai or WebAssembly</title>
+<meta name="description" content="Write scripts in Rhai or plugins in Rhai and WebAssembly. Permissions you grant once, dialogs of the program, plugins that react to folder changes.">
+<meta name="theme-color" content="#1E88E5">
+<meta property="og:title" content="Plugins and scripts: extend Pairnox in Rhai or WebAssembly">
+<meta property="og:description" content="Write scripts in Rhai or plugins in Rhai and WebAssembly. Permissions you grant once, dialogs of the program, plugins that react to folder changes.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/pairnox-logo-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Pairnox home"><img src="assets/pairnox-logo-icon.svg" width="34" height="34" alt=""><span>Pair<b>nox</b></span></a>
+<nav aria-label="Main">
+<a href="features.html">Features</a>
+<a href="index.html#screenshots">Screenshots</a>
+<a href="index.html#download">Download</a>
+<a href="index.html#docs">Docs</a>
+</nav>
+<div class="tools"><a class="gh" href="https://github.com/dbuffoni/Pairnox">GitHub</a><button id="theme" type="button" hidden aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div>
+</header>
+
+<main id="main">
+<div class="hero page">
+<div class="wrap hero-text">
+<p class="eyebrow">Extend it</p>
+<h1>Make it do what <span>you</span> need</h1>
+<p class="lead">Scripts and plugins run inside Pairnox, in a sandbox, with permissions you grant once. Small jobs are a few lines of Rhai; heavy ones are compiled to WebAssembly.</p>
+</div>
+</div>
+<section class="article"><div class="wrap narrow">
+<div class="one"><figure><a href="#img-plugins-window"><img src="assets/img/plugins-window.png" width="1280" height="800" loading="lazy" alt="The Plugins window listing official and unofficial plugins with their versions and an install state."></a><figcaption>The plugin list: official and unofficial repositories, versions, install and update in the row.</figcaption></figure></div>
+<h2>One API, two engines</h2>
+<p>A script or plugin sees the same functions as the panels do: list, read, write, copy, move and delete on local folders, SFTP, S3, WebDAV, SMB, agents and inside archives. Copy, move and delete are jobs of the transfer queue, so they show in the jobs window and can be stopped.</p>
+<ul class="points"><li><b>Rhai</b>: a small language that looks like JavaScript and Rust. Nothing to install; <code>pnxr run tidy.rhai</code> runs it, and the same file can be a command in the F9 list.</li><li><b>WebAssembly</b>: write a plugin in Rust with the SDK (<code>pnxr plugin new</code>, <code>build</code>, <code>pack</code>). Memory and time are limited exactly, and every module carries a SHA-256 that is checked before each run.</li><li><b>The same rules</b> in both: the same functions, permissions and error codes, written once in Rust and declared in one spec file.</li></ul>
+<pre><code>// Put the photos of the active panel in a folder per year.
+for photo in panel.files().filter(|f| f.ext.to_lower() == "jpg") {
+    let year = format_date(photo.modified ?? now(), "YYYY");
+    photo.move_to(panel.dir(year).make());
+}</code></pre>
+<h2>Dialogs that belong to the program</h2>
+<p>A plugin can ask the user with <code>alert</code>, <code>confirm</code>, <code>prompt</code>, <code>pick</code> and <code>form</code>. They are the program's own dialogs, with the same keys in the window and in the terminal, and the plugin's name in the title so you always know who is asking. A plugin can also show progress, put a text on the clipboard, move a panel to a folder or select files.</p>
+<div class="shots"><figure><a href="#img-plugin-form-light"><img src="assets/img/plugin-form-light.png" width="1280" height="800" loading="lazy" alt="A plugin's form dialog in the Pairnox window, with the plugin name in the title."></a><figcaption>A form asked by a plugin.</figcaption></figure><figure><a href="#img-plugin-pick-dark"><img src="assets/img/plugin-pick-dark.png" width="1280" height="800" loading="lazy" alt="A plugin's pick list in the dark theme."></a><figcaption>A pick list, in the dark theme.</figcaption></figure></div>
+<h2>You decide what a plugin may do</h2>
+<p>The manifest lists what a plugin needs: folders it reads or writes, programs it runs, hosts it may reach, whether it reacts to events. The first time it runs, Pairnox shows that in plain words and asks. An update that asks for more asks again. The network permission never reaches addresses of your own machine or network.</p>
+<div class="one"><figure><a href="#img-plugin-allow-dark"><img src="assets/img/plugin-allow-dark.png" width="1280" height="800" loading="lazy" alt="The question that allows a plugin, listing its permissions in words."></a><figcaption>The question before a plugin runs for the first time.</figcaption></figure></div>
+<h2>Plugins that start by themselves</h2>
+<p>With the <code>events</code> permission and your yes, a plugin can react when a folder shown in a panel changes: watched on local disks, looked at every 30 seconds on remote locations, debounced, limited per minute and never started by its own changes.</p>
+<h2>Written with an assistant</h2>
+<p><code>pnxr run --types</code> prints the whole API and <code>pnxr test</code> tries a script or plugin on sample files in a throwaway folder, listing what it created, removed and changed. With an Anthropic key, <code>pnxr ai new "description"</code> has Claude write the script and fixes it until the test passes.</p>
+<h2>Read more</h2>
+<ul class="links"><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/scripting.md">Scripting guide</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/plugins.md">Writing and publishing plugins</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/adr/0068-rhai-and-wasm-engines.md">Why Rhai and WebAssembly (ADR 0068)</a></li></ul>
+<h3 class="kind">More features</h3>
+<ul class="links"><li><a href="features.html">All features</a></li><li><a href="remote.html">Remote files</a></li><li><a href="viewer.html">Viewer</a></li><li><a href="rename-and-search.html">Rename and search</a></li></ul>
+<p><a class="btn primary" href="index.html#download">Download Pairnox</a></p>
+</div></section>
+</main>
+<footer>
+<div class="wrap">
+<p>Pairnox <span id="ver"></span> · MIT licence · <a href="https://github.com/dbuffoni/Pairnox">GitHub</a> · <a href="https://github.com/dbuffoni/PairnoxWebSite">Source of this site</a></p>
+</div>
+</footer>
+<div class="lightbox" id="img-plugins-window"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/plugins-window.png" alt="The Plugins window listing official and unofficial plugins with their versions and an install state."></div>
+<div class="lightbox" id="img-plugin-form-light"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/plugin-form-light.png" alt="A plugin's form dialog in the Pairnox window, with the plugin name in the title."></div>
+<div class="lightbox" id="img-plugin-pick-dark"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/plugin-pick-dark.png" alt="A plugin's pick list in the dark theme."></div>
+<div class="lightbox" id="img-plugin-allow-dark"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/plugin-allow-dark.png" alt="The question that allows a plugin, listing its permissions in words."></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>
