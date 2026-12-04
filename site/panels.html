@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panels and startup: several panels per side, and where Pairnox starts</title>
+<meta name="description" content="Several panels per side as tabs or stacked, copy to any panel, and a startup place for each panel with a fallback when it cannot be reached.">
+<meta name="theme-color" content="#1E88E5">
+<meta property="og:title" content="Panels and startup: several panels per side, and where Pairnox starts">
+<meta property="og:description" content="Several panels per side as tabs or stacked, copy to any panel, and a startup place for each panel with a fallback when it cannot be reached.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/pairnox-logo-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="index.html" aria-label="Pairnox home"><img src="assets/pairnox-logo-icon.svg" width="34" height="34" alt=""><span>Pair<b>nox</b></span></a>
+<nav aria-label="Main">
+<a href="features.html">Features</a>
+<a href="index.html#screenshots">Screenshots</a>
+<a href="index.html#download">Download</a>
+<a href="index.html#docs">Docs</a>
+</nav>
+<div class="tools"><a class="gh" href="https://github.com/dbuffoni/Pairnox">GitHub</a><button id="theme" type="button" hidden aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div>
+</div>
+</header>
+
+<main id="main">
+<div class="hero page">
+<div class="wrap hero-text">
+<p class="eyebrow">Your layout</p>
+<h1>As many panels as the <span>job</span> needs</h1>
+<p class="lead">Two sides are still the idea, but each side can hold several panels, as tabs or one below the other, and Pairnox starts where you left off.</p>
+</div>
+</div>
+<section class="article"><div class="wrap narrow">
+<div class="one"><figure><a href="#img-panels-stacked-window"><img src="assets/img/panels-stacked-window.png" width="1280" height="800" loading="lazy" alt="The Pairnox window with three panels stacked on the left side and one panel on the right."></a><figcaption>Three panels stacked on the left, one on the right: the active panel has the frame, the title says which one it is (here 4 of 4).</figcaption></figure></div>
+<h2>Tabs or stacked</h2>
+<p>Each side has its own panels. <b>Ctrl+T</b> opens one, <b>Ctrl+W</b> closes it and <b>Ctrl+Tab</b> moves between them. <b>Ctrl+Shift+S</b> shows the panels of a side one below the other instead of as tabs, and back: they are the same panels with the same keys. Each side remembers its own way, and the layout comes back at the next start, in the window and in the terminal.</p>
+<p>No panel gets fewer rows than a limit you can set (6 by default). When the window is too small, the panels that do not fit disappear from the bottom, and come back as the window grows; the one you are on is always shown, and the title of the side says how many are hidden.</p>
+<h2>Copy to the panel you choose</h2>
+<p>Copy and move go to the active panel of the other side, marked with an arrow. In the question, <b>Ctrl+N</b> picks another panel as the destination. <b>Ctrl+U</b> swaps the two active panels. The commands <i>Go to panel 1…9</i>, <i>Move panel up</i> and <i>Move panel down</i> are in the command list (F9) and take any key you give them.</p>
+<div class="one"><figure><a href="#img-panels-stacked-copy"><img src="assets/img/panels-stacked-copy.png" width="1238" height="844" loading="lazy" alt="The terminal interface with three stacked panels on the left and a copy question that names the destination panel and offers Ctrl+N for the next panel."></a><figcaption>The copy question in the terminal says which panel receives the files and offers Ctrl+N for the next one.</figcaption></figure></div>
+<h2>Where the panels start</h2>
+<p>In the settings, section <i>Startup</i>, each panel can start on the folder Pairnox is started from (the default), on the <b>last location</b> it had when you closed Pairnox, or on one of your <b>bookmarks</b>. A place given on the command line always wins.</p>
+<div class="one"><figure><a href="#img-startup-settings"><img src="assets/img/startup-settings.png" width="1392" height="796" loading="lazy" alt="The Startup section of the settings: left panel on its last location, right panel on the bookmark Notes, and an empty fallback place."></a><figcaption>The Startup settings: the left panel starts on its last location, the right one on a bookmark.</figcaption></figure></div>
+<h2>A place that cannot be reached does not leave an empty panel</h2>
+<ul class="points"><li>A folder that is <b>gone</b> sends the panel to the nearest parent that exists, with the cursor on the way down. This also happens while Pairnox runs, when the folder a panel shows disappears.</li><li>A place that <b>does not answer</b> (a server that is off, no permission, no answer in 5 seconds) sends the panel to your fallback place, then home. The status line says what happened.</li><li>A bookmark that a panel starts on <b>cannot be removed</b> by mistake: the bookmarks list explains why and offers the settings.</li></ul>
+<div class="one"><figure><a href="#img-startup-fallback"><img src="assets/img/startup-fallback.png" width="1392" height="796" loading="lazy" alt="The terminal interface after a folder was removed: the panel shows its parent and the status line says the folder is gone."></a><figcaption>The folder was removed: the panel shows its parent and the status line says so.</figcaption></figure></div>
+<h2>Read more</h2>
+<ul class="links"><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#bookmarks-tabs-and-history">Bookmarks, tabs and history</a></li><li><a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md#where-the-panels-start">Where the panels start</a></li></ul>
+<h3 class="kind">More features</h3>
+<ul class="links"><li><a href="features.html">All features</a></li><li><a href="plugins.html">Plugins and scripts</a></li><li><a href="remote.html">Remote files</a></li><li><a href="viewer.html">Viewer</a></li><li><a href="rename-and-search.html">Rename and search</a></li></ul>
+<p><a class="btn primary" href="index.html#download">Download Pairnox</a></p>
+</div></section>
+</main>
+<footer>
+<div class="wrap">
+<p>Pairnox <span id="ver"></span> · MIT licence · <a href="https://github.com/dbuffoni/Pairnox">GitHub</a> · <a href="https://github.com/dbuffoni/PairnoxWebSite">Source of this site</a></p>
+</div>
+</footer>
+<div class="lightbox" id="img-panels-stacked-window"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/panels-stacked-window.png" alt="The Pairnox window with three panels stacked on the left side and one panel on the right."></div>
+<div class="lightbox" id="img-panels-stacked-copy"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/panels-stacked-copy.png" alt="The terminal interface with three stacked panels on the left and a copy question that names the destination panel and offers Ctrl+N for the next panel."></div>
+<div class="lightbox" id="img-startup-settings"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/startup-settings.png" alt="The Startup section of the settings: left panel on its last location, right panel on the bookmark Notes, and an empty fallback place."></div>
+<div class="lightbox" id="img-startup-fallback"><a class="close" href="#main" aria-label="Close">×</a><img src="assets/img/startup-fallback.png" alt="The terminal interface after a folder was removed: the panel shows its parent and the status line says the folder is gone."></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>
