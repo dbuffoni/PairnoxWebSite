@@ -36,6 +36,9 @@ for photo in panel.files().filter(|f| f.ext.to_lower() == "jpg") {
     let year = format_date(photo.modified ?? now(), "YYYY");
     photo.move_to(panel.dir(year).make());
 }'''),
+   ("h", "Plugins come from a catalogue"),
+   ("text", "<p>Plugins are not part of the program. The official ones live in their own repository, <a href=\"https://github.com/dbuffoni/pairnox-plugins\">pairnox-plugins</a>, as a catalogue: each release is a zip with its SHA-256, built by that repository's own CI. <i>Settings &gt; Plugins</i> (F7 in the window) lists them and installs, updates and removes in the row, and the address of the official catalogue can point to a mirror. The zip is checked and unpacked with care before anything is moved into place. A plugin that needs a newer Pairnox says so in the list before you download it, and one plugin can provide functions that another requires.</p>"),
+   ("text", "<p>Every release also carries the <code>pnxr</code> command line program for Linux, Windows and macOS, so a plugin's CI can build, test and pack it with the same tools you have.</p>"),
    ("h", "Dialogs that belong to the program"),
    ("text", "<p>A plugin can ask the user with <code>alert</code>, <code>confirm</code>, <code>prompt</code>, <code>pick</code> and <code>form</code>. They are the program's own dialogs, with the same keys in the window and in the terminal, and the plugin's name in the title so you always know who is asking. A plugin can also show progress, put a text on the clipboard, move a panel to a folder or select files.</p>"),
    ("pair", [("plugin-form-light.png", 1280, 800, "A plugin's form dialog in the Pairnox window, with the plugin name in the title.", "A form asked by a plugin."), ("plugin-pick-dark.png", 1280, 800, "A plugin's pick list in the dark theme.", "A pick list, in the dark theme.")]),
