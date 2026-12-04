@@ -44,11 +44,40 @@ for photo in panel.files().filter(|f| f.ext.to_lower() == "jpg") {
    ("shot", "plugin-allow-dark.png", 1280, 800, "The question that allows a plugin, listing its permissions in words.", "The question before a plugin runs for the first time."),
    ("h", "Plugins that start by themselves"),
    ("text", "<p>With the <code>events</code> permission and your yes, a plugin can react when a folder shown in a panel changes: watched on local disks, looked at every 30 seconds on remote locations, debounced, limited per minute and never started by its own changes.</p>"),
+   ("h", "Plugins live in their own repository"),
+   ("text", "<p>Plugins do not come with Pairnox and the program depends on none of them. The official catalogue is the <a href=\"https://github.com/dbuffoni/pairnox-plugins\">pairnox-plugins</a> repository (it starts with <b>image-duplicates</b>, which finds similar and duplicate pictures), and you can add repositories of your own. <b>Settings &gt; Plugins</b> lists what they offer and installs in the row; <code>pnxr plugin install NAME</code> does the same from the command line.</p>"),
+   ("list", ["<b>Installed from a release.</b> A catalogue entry points to a zip made by <code>pnxr plugin pack</code>, with its SHA-256. The zip is checked, unpacked safely (no paths outside the folder, no links, no encrypted or oversized files) and moved into place in one step; one that does not match is refused.",
+             "<b>Compatible by what it calls.</b> A plugin runs when every operation it uses exists in your Pairnox; otherwise the list says <i>requires newer Pairnox</i>. A withdrawn release shows its reason.",
+             "<b>Dependencies are proposed.</b> A plugin that needs a function nobody provides offers you the plugin that provides it.",
+             "<b>No silent downgrades.</b> An older version is never installed over a newer one without <code>--downgrade</code>, and a plugin from another repository replaces an installed one only after a question."]),
    ("h", "Written with an assistant"),
-   ("text", "<p><code>pnxr run --types</code> prints the whole API and <code>pnxr test</code> tries a script or plugin on sample files in a throwaway folder, listing what it created, removed and changed. With an Anthropic key, <code>pnxr ai new \"description\"</code> has Claude write the script and fixes it until the test passes.</p>"),
+   ("text", "<p><code>pnxr run --types</code> prints the whole API and <code>pnxr test</code> tries a script or plugin on sample files in a throwaway folder, listing what it created, removed and changed; for a plugin it also runs the cases in <code>tests/cases.json</code> and can fail when a command has none. With an Anthropic key, <code>pnxr ai new \"description\"</code> has Claude write the script and fixes it until the test passes.</p>"),
   ],
-  links=[(DOCS + "/scripting.md", "Scripting guide"), (DOCS + "/plugins.md", "Writing and publishing plugins"), (DOCS + "/adr/0068-rhai-and-wasm-engines.md", "Why Rhai and WebAssembly (ADR 0068)")]),
+  links=[(DOCS + "/manual/plugins.md", "Using plugins (manual)"), (DOCS + "/scripting.md", "Scripting guide"), (DOCS + "/plugins.md", "Writing and publishing plugins"), (DOCS + "/adr/0068-rhai-and-wasm-engines.md", "Why Rhai and WebAssembly (ADR 0068)")]),
 
+ dict(file="panels.html", name="Panels and startup",
+  title="Panels and startup: several panels per side, and where Pairnox starts",
+  desc="Several panels per side as tabs or stacked, copy to any panel, and a startup place for each panel with a fallback when it cannot be reached.",
+  eyebrow="Your layout", h1="As many panels as the <span>job</span> needs",
+  lead="Two sides are still the idea, but each side can hold several panels, as tabs or one below the other, and Pairnox starts where you left off.",
+  blocks=[
+   ("shot", "panels-stacked-window.png", 1280, 800, "The Pairnox window with three panels stacked on the left side and one panel on the right.", "Three panels stacked on the left, one on the right: the active panel has the frame, the title says which one it is (here 4 of 4)."),
+   ("h", "Tabs or stacked"),
+   ("text", "<p>Each side has its own panels. <b>Ctrl+T</b> opens one, <b>Ctrl+W</b> closes it and <b>Ctrl+Tab</b> moves between them. <b>Ctrl+Shift+S</b> shows the panels of a side one below the other instead of as tabs, and back: they are the same panels with the same keys. Each side remembers its own way, and the layout comes back at the next start, in the window and in the terminal.</p>"),
+   ("text", "<p>No panel gets fewer rows than a limit you can set (6 by default). When the window is too small, the panels that do not fit disappear from the bottom, and come back as the window grows; the one you are on is always shown, and the title of the side says how many are hidden.</p>"),
+   ("h", "Copy to the panel you choose"),
+   ("text", "<p>Copy and move go to the active panel of the other side, marked with an arrow. In the question, <b>Ctrl+N</b> picks another panel as the destination. <b>Ctrl+U</b> swaps the two active panels. The commands <i>Go to panel 1…9</i>, <i>Move panel up</i> and <i>Move panel down</i> are in the command list (F9) and take any key you give them.</p>"),
+   ("shot", "panels-stacked-copy.png", 1238, 844, "The terminal interface with three stacked panels on the left and a copy question that names the destination panel and offers Ctrl+N for the next panel.", "The copy question in the terminal says which panel receives the files and offers Ctrl+N for the next one."),
+   ("h", "Where the panels start"),
+   ("text", "<p>In the settings, section <i>Startup</i>, each panel can start on the folder Pairnox is started from (the default), on the <b>last location</b> it had when you closed Pairnox, or on one of your <b>bookmarks</b>. A place given on the command line always wins.</p>"),
+   ("shot", "startup-settings.png", 1392, 796, "The Startup section of the settings: left panel on its last location, right panel on the bookmark Notes, and an empty fallback place.", "The Startup settings: the left panel starts on its last location, the right one on a bookmark."),
+   ("h", "A place that cannot be reached does not leave an empty panel"),
+   ("list", ["A folder that is <b>gone</b> sends the panel to the nearest parent that exists, with the cursor on the way down. This also happens while Pairnox runs, when the folder a panel shows disappears.",
+             "A place that <b>does not answer</b> (a server that is off, no permission, no answer in 5 seconds) sends the panel to your fallback place, then home. The status line says what happened.",
+             "A bookmark that a panel starts on <b>cannot be removed</b> by mistake: the bookmarks list explains why and offers the settings."]),
+   ("shot", "startup-fallback.png", 1392, 796, "The terminal interface after a folder was removed: the panel shows its parent and the status line says the folder is gone.", "The folder was removed: the panel shows its parent and the status line says so."),
+  ],
+  links=[(DOCS + "/manual/README.md#bookmarks-tabs-and-history", "Bookmarks, tabs and history"), (DOCS + "/manual/README.md#where-the-panels-start", "Where the panels start")]),
  dict(file="remote.html", name="Remote files",
   title="Remote files: SFTP, SMB, WebDAV and S3 in Pairnox",
   desc="Work on servers like on local folders: SFTP, SMB, WebDAV, S3 and archives, a small agent for fast remote work, and resumable transfers.",
@@ -195,7 +224,7 @@ def page(p):
 
 def hub():
     cards = "".join(f'<a class="card link" href="{p["file"]}"><h3>{p["name"]}</h3><p>{p["desc"]}</p></a>' for p in PAGES)
-    html = HEAD.format(title="Features: what Pairnox does", desc="The features that set Pairnox apart: plugins in Rhai and WebAssembly, remote files, a viewer for everything and rename and search with a preview.", nav=nav_html("features.html")) + f"""
+    html = HEAD.format(title="Features: what Pairnox does", desc="The features that set Pairnox apart: plugins in Rhai and WebAssembly, several panels per side, remote files, a viewer for everything and rename and search with a preview.", nav=nav_html("features.html")) + f"""
 <main id="main">
 <div class="hero page"><div class="wrap hero-text">
 <p class="eyebrow">Features</p>

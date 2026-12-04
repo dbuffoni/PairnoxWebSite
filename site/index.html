@@ -64,14 +64,15 @@
     <h2>What it does</h2>
     <p class="sub">One core written in Rust, two front ends that behave the same way.</p>
     <div class="grid">
-      <div class="card"><h3>Desktop and terminal</h3><p>A Qt window and a terminal interface from the same core, with the same commands and keys.</p></div>
+      <div class="card"><h3>Desktop and terminal</h3><p>A Qt window and a terminal interface from the same core, with the same commands and keys. The window carries its own font, so it looks the same on Linux, Windows and macOS.</p></div>
+      <a class="card link" href="panels.html"><h3>Panels and startup</h3><p>Several panels per side, as tabs or stacked, copy to the panel you pick, and a startup place for each panel with a fallback.</p></a>
       <div class="card"><h3>Keyboard first</h3><p>No toolbars. F9 finds any command, F1 shows the shortcuts, and every key can be changed.</p></div>
       <a class="card link" href="remote.html"><h3>Local, remote, archives</h3><p>Folders, SFTP, SMB, WebDAV, S3 and archives (ZIP, 7-Zip, tar, RAR) with the same commands.</p></a>
       <a class="card link" href="viewer.html"><h3>Built-in viewer</h3><p>Text, hex, Markdown, Word, spreadsheets, slides, PDF, 3D models and pictures, also as a quick view.</p></a>
       <div class="card"><h3>Reliable transfers</h3><p>A background queue with verification, bandwidth limits and resume after a crash.</p></div>
       <a class="card link" href="rename-and-search.html"><h3>Multi-rename and search</h3><p>Templates with a live preview of the new names, one search form with saved searches, or either filled in by Claude.</p></a>
       <a class="card link" href="remote.html"><h3>Remote agent</h3><p>A small static agent for Linux servers, over SSH or mutual TLS, for fast remote work and server-to-server copies.</p></a>
-      <a class="card link" href="plugins.html"><h3>Plugins and scripts</h3><p>Rhai scripts and WebAssembly plugins in a sandbox, with permissions you grant once. Tested with <code>pnxr test</code>, optionally written with Claude.</p></a>
+      <a class="card link" href="plugins.html"><h3>Plugins and scripts</h3><p>Rhai scripts and WebAssembly plugins in a sandbox, installed from a catalogue with permissions you grant once. Tested with <code>pnxr test</code>, optionally written with Claude.</p></a>
       <div class="card"><h3>The <code>pnxr</code> command line</h3><p>Everything the windows do is also available from scripts and shells.</p></div>
     </div>
     <p><a href="features.html">More about the main features</a>, and everything else in the <a href="https://github.com/dbuffoni/Pairnox/blob/main/docs/manual/README.md">manual</a>.</p>
@@ -95,6 +96,10 @@
 <figure>
 <a href="#img-plugin-pick-dark"><img src="assets/img/plugin-pick-dark.png" width="1280" height="800" loading="lazy" alt="A plugin's form in the dark theme."></a>
 <figcaption>A plugin asks in the program's own dialog (dark theme).</figcaption>
+</figure>
+<figure>
+<a href="#img-panels-stacked-window"><img src="assets/img/panels-stacked-window.png" width="1280" height="800" loading="lazy" alt="Three panels stacked on the left side of the window."></a>
+<figcaption>Three panels stacked on one side.</figcaption>
 </figure>
 <figure>
 <a href="#img-plugins-window"><img src="assets/img/plugins-window.png" width="1280" height="800" loading="lazy" alt="The plugin list with install states."></a>
@@ -191,6 +196,7 @@ cargo build --release</pre></details>
 <div class="lightbox" id="img-multi-rename-light"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/multi-rename-light.png" alt="Multi-rename with a template and a preview of every new name."></div>
 <div class="lightbox" id="img-search-ai-filled-light"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/search-ai-filled-light.png" alt="The search form filled in by the AI."></div>
 <div class="lightbox" id="img-plugin-pick-dark"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/plugin-pick-dark.png" alt="A plugin's form in the dark theme."></div>
+<div class="lightbox" id="img-panels-stacked-window"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/panels-stacked-window.png" alt="Three panels stacked on the left side of the window."></div>
 <div class="lightbox" id="img-plugins-window"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/plugins-window.png" alt="The plugin list with install states."></div>
 <div class="lightbox" id="img-connection-sftp"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/connection-sftp.png" alt="The connection form with an SFTP address."></div>
 <div class="lightbox" id="img-viewer-model"><a class="close" href="#screenshots" aria-label="Close">×</a><img src="assets/img/viewer-model.png" alt="A 3D model in the viewer."></div>
