@@ -50,6 +50,7 @@ for photo in panel.files().filter(|f| f.ext.to_lower() == "jpg") {
              "<b>Compatible by what it calls.</b> A plugin runs when every operation it uses exists in your Pairnox; otherwise the list says <i>requires newer Pairnox</i>. A withdrawn release shows its reason.",
              "<b>Dependencies are proposed.</b> A plugin that needs a function nobody provides offers you the plugin that provides it.",
              "<b>No silent downgrades.</b> An older version is never installed over a newer one without <code>--downgrade</code>, and a plugin from another repository replaces an installed one only after a question."]),
+   ("text", "<p>Every release also carries the <code>pnxr</code> command line program for Linux, Windows and macOS, so a plugin's CI can build, test and pack it with the same tools you have.</p>"),
    ("h", "Written with an assistant"),
    ("text", "<p><code>pnxr run --types</code> prints the whole API and <code>pnxr test</code> tries a script or plugin on sample files in a throwaway folder, listing what it created, removed and changed; for a plugin it also runs the cases in <code>tests/cases.json</code> and can fail when a command has none. With an Anthropic key, <code>pnxr ai new \"description\"</code> has Claude write the script and fixes it until the test passes.</p>"),
   ],
